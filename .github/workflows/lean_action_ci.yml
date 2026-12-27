@@ -1,0 +1,39 @@
+name: Lean 4 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Lean 4 libraries with Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          use-github-cache: true
+
+      - name: Check for sorry / admit / custom axioms
+        run: |
+          if grep -rnE '\b(sorry|admit|axiom)\b' Common.lean Common/ Halpern/ PCRM/ ecCRM/; then
+            echo "Found forbidden sorry/admit/axiom!"
+            exit 1
+          fi
+
+      - name: Audit theorem axioms
+        run: |
+          out=$(lake env lean scripts/verify_axioms.lean)
+          echo "$out"
+          if echo "$out" | grep -qE 'sorryAx|unsafe'; then
+            echo "Unexpected axiom detected!"
+            exit 1
+          fi
+          if echo "$out" | grep 'depends on axioms:' | grep -qvE '^.*depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$'; then
+            echo "Non-standard axiom detected!"
+            exit 1
+          fi

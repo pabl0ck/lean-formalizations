@@ -1,0 +1,22 @@
+/.lake
+/build
+
+# Keep local manuscript sources, compiled PDFs, figures, and TeX class files out of the Lean repo
+*.pdf
+*.tex
+*.png
+*.cls
+*.clo
+*.bst
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

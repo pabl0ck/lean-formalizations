@@ -1,0 +1,29 @@
+name = "Formalizations"
+version = "0.1.0"
+keywords = ["math", "optimization", "fixed-point", "projection-methods", "crm", "halpern"]
+defaultTargets = ["Common", "Halpern", "ecCRM", "PCRM"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Common"
+
+[[lean_lib]]
+name = "Halpern"
+srcDir = "Halpern"
+
+[[lean_lib]]
+name = "ecCRM"
+srcDir = "ecCRM"
+
+[[lean_lib]]
+name = "PCRM"
+srcDir = "PCRM"
