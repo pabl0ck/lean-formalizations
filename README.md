@@ -51,7 +51,7 @@ All proofs are complete: **zero `sorry`s**, **zero `admit`s**, and **zero custom
 | Lemmas 4–5, Theorem 2 (R-linear & Q-linear convergence) | `pcrm_linear_advance`, `ecCRM_single_step_rate`, `ecCRM_linear_convergence` | [`ecCRM/ecCRM/Convergence.lean`](ecCRM/ecCRM/Convergence.lean) |
 | Remark 2 (strict rate improvements over $\beta_{\mathrm{cCRM}}$) | `ecCRM_deep_kernel_rates` | [`ecCRM/ecCRM/Convergence.lean`](ecCRM/ecCRM/Convergence.lean) |
 | Smooth $C^1$ geometry, Lemmas 6–7 (`lemmanif` & PCRM superlinear advance) | `supporting_eq_tangent_near`, `c1_tangency_uniform`, `c1_tangency_limit`, `pcrm_superlinear_uniform`, `pcrm_superlinear_seq` | [`ecCRM/ecCRM/Superlinear.lean`](ecCRM/ecCRM/Superlinear.lean) |
-| Theorems 3 & 4 (superlinear via $\operatorname{Im} T \subseteq P_Y(X)$ or $\alpha_k \to 0$) | `ecCRM_superlinear_of_range_subset`, `ecCRM_superlinear_of_vanishing_alpha` | [`ecCRM/ecCRM/Superlinear.lean`](ecCRM/ecCRM/Superlinear.lean) |
+| Theorems 3 & 4 (superlinear via $\mathrm{Im}\,T \subseteq P_Y(X)$ or $\alpha_k \to 0$) | `ecCRM_superlinear_of_range_subset`, `ecCRM_superlinear_of_vanishing_alpha` | [`ecCRM/ecCRM/Superlinear.lean`](ecCRM/ecCRM/Superlinear.lean) |
 
 ---
 
